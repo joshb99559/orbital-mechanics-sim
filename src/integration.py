@@ -43,7 +43,8 @@ def PlotEulerIntegration(t0, y0, f, dt, numSteps, true_solution=None):
     t_values, y_values = EulerIntegration(t0, y0, f, dt, numSteps)
 
     plt.plot(t_values, y_values, marker='o')
-    plt.plot(t_values, [true_solution(t) for t in t_values], linestyle='--', color='red', label='True Solution' if true_solution else 'Euler Approximation')
+    if (true_solution is not None):
+        plt.plot(t_values, [true_solution(t) for t in t_values], linestyle='--', color='red', label='True Solution' if true_solution else 'Euler Approximation')
     plt.xlabel('Time (t)')
     plt.ylabel('Value (y)')
     plt.title('Euler Integration')
@@ -55,7 +56,8 @@ def PlotRungeKuttaIntegration(t0, y0, f, dt, numSteps, true_solution=None):
     t_values, y_values = RungeKutta(t0, y0, f, dt, numSteps)
 
     plt.plot(t_values, y_values, marker='o')
-    plt.plot(t_values, [true_solution(t) for t in t_values], linestyle='--', color='red', label='True Solution' if true_solution else 'Runge-Kutta Approximation')
+    if (true_solution is not None):
+        plt.plot(t_values, [true_solution(t) for t in t_values], linestyle='--', color='red', label='True Solution' if true_solution else 'Runge-Kutta Approximation')
     plt.xlabel('Time (t)')
     plt.ylabel('Value (y)')
     plt.title('Runge-Kutta Integration')
